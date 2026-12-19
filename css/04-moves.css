@@ -1,0 +1,58 @@
+/* moves: only what you own is shown */
+.moves{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:22px 18px;padding-top:12px}
+@media(min-width:760px) and (min-height:600px){.moves{flex-wrap:nowrap;height:206px}}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:16px 16px 10px;flex:0 1 auto;min-width:150px;transition:transform .22s var(--spring),box-shadow .22s var(--spring)}
+.card[hidden]{display:none}
+.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:10px 13px 0 var(--soft)}
+.card>kbd{position:absolute;top:-16px;left:14px;font-size:16px;padding:2px 10px 3px;background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:3px 4px 0 var(--acc)}
+.card:hover>kbd{transform:rotate(-8deg) scale(1.12)}
+.card.press{transform:translateY(3px) scale(.97);box-shadow:3px 4px 0 var(--acc);transition-duration:.05s}
+.card.press>kbd{background:var(--acc);border-color:var(--acc)}
+.card.pop{animation:pop .6s var(--spring) both}
+@keyframes pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}60%{transform:scale(1.1) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
+.card .new{position:absolute;top:-14px;right:-10px;padding:1px 10px 3px;border:2.5px solid var(--ink);border-radius:999px;background:var(--acc);color:#fff;font:700 14px Mitr,sans-serif;rotate:10deg;animation:wob 1s ease-in-out infinite;z-index:3}
+@keyframes wob{50%{rotate:-6deg;scale:1.12}}
+.card .head{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card .ctl{flex:1;display:grid;place-items:center;align-content:center;gap:6px}
+.dmgtag{font:500 14px Mitr,sans-serif;color:var(--acc)}
+.teaser{justify-content:center;max-width:230px;border-style:dashed;box-shadow:none;color:var(--dim);font:500 15px/1.35 Mitr,sans-serif}
+.teaser b{display:block;font-size:40px;line-height:1;color:var(--soft)}
+.teaser:hover{transform:rotate(1deg)}
+#slash{--sk-slider-width:170px}
+#code.no{animation:no .3s steps(6)}
+#code{font:700 26px/1 Mitr,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:var(--ink);background:var(--pale);border:3px dashed var(--pri);border-radius:12px;padding:5px 10px 7px}
+#ultBar{width:clamp(110px,12vw,200px);height:20px}
+#ultBar i{background:var(--acc)}
+#ultBar.ready{animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:3px 4px 0 var(--acc),0 0 0 4px rgba(255,95,168,.25)}}
+.ultrow{display:flex;align-items:center;gap:8px;font:700 14px Mitr,sans-serif}
+.lock{position:absolute;inset:-6px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.88);font:700 16px Mitr,sans-serif;color:var(--ink);text-align:center;z-index:4}
+.lock[hidden]{display:none}
+#dialLock{inset:0;border-radius:19px;font-size:19px}
+.ultbtn{position:relative}
+.moves.guard::after{content:"กางโล่อยู่!";position:absolute;inset:4px -6px -6px;display:grid;place-items:center;border-radius:24px;background:rgba(255,255,255,.75);font:700 clamp(22px,3vw,30px) Mitr,sans-serif;color:var(--ink);z-index:5}
+
+/* new weapons */
+.card .st{font:500 13px/1.25 Mitr,sans-serif;color:var(--dim);max-width:190px}
+#freezeLock{inset:0;border-radius:19px}
+#comboStars{zoom:.78;pointer-events:none}
+#boss.frozen svg{filter:grayscale(.5) sepia(.3) hue-rotate(160deg) saturate(2.4) brightness(1.08)}
+#boss.frozen{outline:4px dashed var(--pri);outline-offset:-10px;border-radius:40px}
+
+/* item art */
+.icon{display:block;filter:drop-shadow(3px 3px 0 var(--soft));pointer-events:none}
+.iicon{position:absolute;top:-24px;right:-10px;width:56px;height:56px;rotate:8deg;transition:transform .3s var(--spring)}
+.item:hover .iicon{transform:translateY(-6px) rotate(-16deg) scale(1.16)}
+.item.equipped .iicon,.item.owned .iicon{filter:drop-shadow(3px 3px 0 var(--pri))}
+.item.locked .iicon{filter:grayscale(1);opacity:.6}
+.items.enter .iicon{animation:pop .55s var(--spring) both;animation-delay:calc(var(--i) * 35ms + .12s)}
+.item .hd{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding-right:40px}
+.item .hd b{font-size:17px}
+.grid .item{padding:15px 12px 9px}
+.grid .item .p{padding-top:3px}
+.cicon{position:absolute;top:-22px;right:-14px;width:48px;height:48px;rotate:10deg;z-index:2;transition:transform .3s var(--spring)}
+.card:hover .cicon{transform:translateY(-4px) rotate(-14deg) scale(1.12)}
+.card.press .cicon{transform:scale(1.28) rotate(-22deg);transition-duration:.06s}
+.card.pop .cicon{animation:pop .7s var(--spring) both .15s}
+.card .new{right:34px}

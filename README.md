@@ -46,7 +46,37 @@ The whole game is a single static `index.html` with no build step. Serve the fol
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. The scripts are ES modules, so opening `index.html` straight from disk (`file://`) will not work.
+
+## Project structure
+
+There is no build step and no bundler: `index.html` loads the stylesheets in order, the Sakuga VFX scripts from `vendor/`, then `js/main.js`, which imports every module.
+
+```
+index.html          markup only
+css/                one stylesheet per area, numbered in cascade order
+js/
+  main.js           imports every module, paints stage 1, starts the frame loop
+  loop.js           the frame loop: timers, boss clock, screen shake
+  core/             util.js (VFX imports, DOM helpers), prefs.js (saved settings)
+  data.js           stages, bosses, items, prices, tuning numbers
+  dom.js            element lookups
+  state.js          the run state S and small shared helpers
+  audio/            sfx.js (sound effects and music), autostart.js
+  game/             stages.js, flow.js (start, win, lose), perks.js
+  combat/           hit.js (damage to the boss), boss-attack.js, moves.js
+  weapons/          one file per weapon minigame, plus popup.js and stance.js
+  boss/             gimmicks.js, events.js (enemy rushes), ult-qte.js
+  fx/               spectacle.js, ult-spectacle.js
+  hero/             hero.js, ult-finisher.js
+  party/            party.js, party-page.js
+  shop/             kit.js (what you own), shop.js
+  ui/               hud.js, settings.js, collection.js, result-card.js
+  input/            keyboard.js, touch-pad.js
+  art/              items.js (item icons)
+```
+
+Each module imports exactly what it uses and exports only what other modules need. The run state lives in one object, `S` in `state.js`, which every module can read and change. Screen timers (shake, flash) are in `screenT` in the same file: call `shake(n)` to shake the screen.
 
 ## Credits
 

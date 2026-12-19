@@ -1,0 +1,27 @@
+/* ---- big moments ---- */
+#vfx,#vign{position:fixed;inset:0;pointer-events:none;z-index:2147483002;opacity:0}
+#vfx.hurt{background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(255,40,90,.55));animation:vfxOut .42s ease-out}
+#vfx.white{background:#fff;animation:vfxOut .2s ease-out}
+#vfx.pink{background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.9),rgba(255,95,168,.45) 60%);animation:vfxOut .3s ease-out}
+@keyframes vfxOut{0%{opacity:.9}100%{opacity:0}}
+#vign{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(255,40,90,.32));transition:opacity .3s}
+#vign.on{animation:vignPulse .6s ease-in-out infinite alternate}
+@keyframes vignPulse{from{opacity:.35}to{opacity:1}}
+#game.ifr{filter:invert(1) hue-rotate(180deg) contrast(1.25)}
+#game.quake{animation:gQuake .32s linear}
+@keyframes gQuake{20%{translate:0 7px}40%{translate:0 -5px}60%{translate:0 4px}80%{translate:0 -2px}}
+#stage.zp{animation:zp .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes zp{0%{scale:1.06}100%{scale:1}}
+.num.big{font-size:44px}
+.num.crit.big{font-size:58px}
+.num.huge{font-size:66px;-webkit-text-stroke:2px var(--ink)}
+.num.crit.huge{font-size:78px;color:#ffd84d;text-shadow:4px 4px 0 var(--acc),7px 7px 0 var(--ink)}
+#combo.boom{animation:comboBoom .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes comboBoom{0%{scale:2.2;rotate:-8deg;color:var(--acc)}60%{scale:.9}100%{scale:1}}
+.bfx,.laser{position:fixed;pointer-events:none;z-index:2147483001}
+.bfx svg{display:block;width:100%;height:100%}
+.meteor{width:66px;height:106px;filter:drop-shadow(0 0 10px #ff5fa8)}
+.jaw{width:300px;height:130px;transform:translate(-50%,-50%)}
+.laser{height:var(--w);margin-top:calc(var(--w) / -2);transform-origin:0 50%;border-radius:999px;border:3px solid var(--ink);
+  background:linear-gradient(#ff5fa8,#fff 30%,#fff 70%,#ff5fa8);box-shadow:0 0 18px #ff5fa8,0 0 40px #ffb3d9;animation:laser var(--ms) ease-out forwards}
+@keyframes laser{0%{scale:.2 0}12%{scale:1 1.35}24%{scale:1 .75}38%{scale:1 1.15}55%{scale:1 .9}100%{scale:1 0;opacity:.5}}

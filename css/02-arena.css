@@ -1,0 +1,152 @@
+/* arena */
+#arena{padding:10px 16px 12px;display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0}
+#arena.danger{border-color:var(--acc);box-shadow:8px 9px 0 var(--acc)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#stageTag{font:700 15px Mitr,sans-serif;color:#fff;background:var(--ink);border-radius:999px;padding:2px 12px}
+#bossName{margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.1}
+.wallet{font:700 20px Mitr,sans-serif;white-space:nowrap;display:inline-block}
+.wallet.bump{animation:bump .3s var(--spring)}
+@keyframes bump{40%{transform:scale(1.3) rotate(-6deg)}}
+.hp{position:relative;height:30px;border:3.2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:4px 5px 0 var(--soft)}
+.hp i,.hp s,.bar i,.bar s{position:absolute;left:3px;top:3px;bottom:3px;width:calc(100% - 6px);border-radius:999px}
+.hp i,.bar i{background:var(--pri);transition:width .15s}
+.hp s,.bar s{background:var(--acc);opacity:.4;transition:width .45s cubic-bezier(.6,0,.4,1) .3s}
+.hp.low i,.bar.low i{background:var(--acc)}
+.hp b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px Mitr,sans-serif;color:var(--ink)}
+.info{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 16px;margin:4px 0 0;text-align:center}
+#trait{margin:0;color:var(--dim);font-size:14px}
+#intent{margin:0;font:500 17px Mitr,sans-serif;min-height:1.5em}
+#intent.hot{color:var(--acc)}
+.field{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "p";min-height:0}
+#logWrap{grid-area:l;display:none;justify-items:center;align-content:center}
+@media(min-width:760px){.field{grid-template-columns:200px minmax(0,1fr);grid-template-areas:"p s";align-items:center}}
+@media(min-width:1100px){.field{grid-template-columns:230px minmax(0,1fr) 230px;grid-template-areas:"p s l"}#logWrap{display:grid}}
+#stage{grid-area:s;position:relative;height:100%;min-height:clamp(300px,52vh,520px)}
+@media(min-width:760px) and (min-height:600px){#stage{min-height:0}}
+#player{grid-area:p}
+#boss{position:absolute;left:50%;top:52%;translate:-50% -50%;height:94%;max-height:560px;aspect-ratio:240/280;max-width:100%;transform-origin:50% 92%}
+.bossart{--bf:#fff;--bs:var(--ink);--bsh:var(--soft);--bt:var(--soft);--pu:var(--ink)}
+.bossart svg{display:block;width:100%;height:100%;overflow:visible}
+#boss[data-look=final]{height:100%;max-height:640px}
+.bossart[data-look=oni]{--bf:#ffe8f1}.bossart[data-look=slime]{--bf:#d9f6e8;--bsh:#9fdcc0}.bossart[data-look=meet]{--bf:#fff3d2;--bsh:#ffd39a}
+.bossart[data-look=ghost]{--bf:#f3f1ff}.bossart[data-look=robot]{--bf:#e2e9f5;--bsh:#a9b7d6}.bossart[data-look=cyclops]{--bf:#ffe7d3;--bsh:#ffc0a0}
+.bossart[data-look=bug]{--bf:#e4f8d2;--bsh:#b5dc8f}.bossart[data-look=final]{--bf:#ffd9e8;--bsh:#c88bf0}.bossart[data-look=wall]{--bf:#f0e2d2;--bsh:#cfb49a}
+.bossart[data-look=queen]{--bf:#ffe2f2;--bsh:#f7a8d4}.bossart[data-look=mirror]{--bf:#e0f4ff;--bsh:#9fcdf0}.bossart[data-look=clock]{--bf:#fff1c2;--bsh:#f5c86a}
+.bossart[data-look=chest]{--bf:#f6d7a6;--bsh:#cf9a5e}
+#boss.mad{--bt:var(--acc);--pu:var(--acc)}
+#boss.charging{--pu:var(--acc);--bt:var(--acc)}
+#boss.inv{--bf:var(--ink);--bs:#fff;--bsh:var(--acc);--bt:var(--ink);--pu:#fff}
+#boss.ghosted svg{opacity:.4}
+#boss svg{display:block;width:100%;height:100%;overflow:visible;transition:opacity .25s}
+.look{display:none}
+.bossart[data-look=oni] .oni,.bossart[data-look=slime] .slime,.bossart[data-look=meet] .meet,.bossart[data-look=ghost] .ghost,
+.bossart[data-look=robot] .robot,.bossart[data-look=cyclops] .cyclops,.bossart[data-look=bug] .bug,.bossart[data-look=final] .final,
+.bossart[data-look=wall] .wall,.bossart[data-look=queen] .queen,.bossart[data-look=mirror] .mirror,.bossart[data-look=clock] .clock,.bossart[data-look=chest] .chest{display:inline}
+.sh{fill:var(--bsh)} .b{fill:var(--bf);stroke:var(--bs);stroke-width:4;stroke-linejoin:round}
+.t{fill:var(--bt);stroke:var(--bs);stroke-width:4;stroke-linejoin:round}
+.cr{fill:var(--acc);stroke:var(--bs);stroke-width:4;stroke-linejoin:round}
+.k{fill:none;stroke:var(--bs);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pu{fill:var(--pu)} .tk{stroke:var(--bs);stroke-width:2.6;stroke-linecap:round}
+.hand{stroke:var(--acc);stroke-width:5;stroke-linecap:round}
+/* boss body language: wind up while the warning runs, then strike */
+#boss svg{transform-origin:50% 92%}
+.arm{transform-box:view-box} .armL{transform-origin:54px 150px} .armR{transform-origin:186px 150px}
+#boss[data-pose^=wind-] svg,#boss[data-pose^=wind-] .arm{animation-duration:var(--wu,2s);animation-fill-mode:forwards;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+#boss[data-pose=wind-beam] svg{animation-name:wBeam} #boss[data-pose=wind-beam] .armL{animation-name:wBeamL} #boss[data-pose=wind-beam] .armR{animation-name:wBeamR}
+@keyframes wBeam{30%,100%{translate:16px 6px;rotate:7deg;scale:1.03 .95}}
+@keyframes wBeamL{30%,100%{rotate:-28deg}} @keyframes wBeamR{30%,100%{rotate:-58deg;translate:12px -8px}}
+#boss[data-pose=wind-stomp] svg{animation-name:wStomp} #boss[data-pose=wind-stomp] .armL{animation-name:wUpL} #boss[data-pose=wind-stomp] .armR{animation-name:wUpR}
+@keyframes wStomp{35%,62%{translate:0 10px;scale:1.12 .82}100%{translate:0 -64px;scale:.93 1.1}}
+@keyframes wUpL{35%,100%{rotate:62deg;translate:-12px -8px}} @keyframes wUpR{35%,100%{rotate:-62deg;translate:12px -8px}}
+#boss[data-pose=wind-barrage] svg{animation-name:wBar} #boss[data-pose=wind-barrage] .armL{animation:wiggleL .16s ease-in-out infinite alternate} #boss[data-pose=wind-barrage] .armR{animation:wiggleR .16s ease-in-out infinite alternate .08s}
+@keyframes wBar{30%,100%{translate:10px 4px;rotate:4deg;scale:1.04 .96}}
+@keyframes wiggleL{from{rotate:5deg}to{rotate:55deg;translate:-12px -8px}} @keyframes wiggleR{from{rotate:-5deg}to{rotate:-55deg;translate:12px -8px}}
+#boss[data-pose=wind-double] svg{animation-name:wDbl} #boss[data-pose=wind-double] .armL{animation-name:wDblL} #boss[data-pose=wind-double] .armR{animation-name:wDblR}
+@keyframes wDbl{30%,100%{translate:20px 2px;rotate:9deg;scale:1 .97}}
+@keyframes wDblL{30%,100%{rotate:60deg;translate:-12px -8px}} @keyframes wDblR{30%,100%{rotate:-30deg}}
+
+#boss[data-pose^=hit-] svg,#boss[data-pose^=hit-] .arm,#boss[data-pose^=ult-] svg,#boss[data-pose^=ult-] .arm,#boss[data-pose=ev-call] svg,#boss[data-pose=ev-call] .arm{animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+#boss[data-pose=hit-beam] svg{animation:hBeam .62s} #boss[data-pose=hit-beam] .armL{animation:hBeamL .62s} #boss[data-pose=hit-beam] .armR{animation:hBeamR .62s}
+@keyframes hBeam{0%{translate:16px 6px;rotate:7deg;scale:1.03 .95}12%,38%{translate:-36px 12px;rotate:-9deg;scale:1.14 1.04}}
+@keyframes hBeamL{0%{rotate:-28deg}12%,38%{rotate:-55deg;translate:-14px 4px}} @keyframes hBeamR{0%{rotate:-58deg;translate:12px -8px}12%,38%{rotate:40deg;translate:14px 4px}}
+#boss[data-pose=hit-stomp] svg{animation:hStomp .7s} #boss[data-pose=hit-stomp] .armL{animation:hStompL .7s} #boss[data-pose=hit-stomp] .armR{animation:hStompR .7s}
+@keyframes hStomp{0%{translate:0 -64px;scale:.93 1.1}10%{translate:0 14px;scale:1.28 .72}26%{translate:0 -6px;scale:.96 1.06}42%{translate:0 0;scale:1.04 .97}}
+@keyframes hStompL{0%{rotate:62deg;translate:-12px -8px}10%{rotate:-40deg;translate:-10px 6px}30%{rotate:10deg}} @keyframes hStompR{0%{rotate:-62deg;translate:12px -8px}10%{rotate:40deg;translate:10px 6px}30%{rotate:-10deg}}
+#boss[data-pose=hit-barrage] svg{animation:hBar .8s} #boss[data-pose=hit-barrage] .armL{animation:hBarL .8s} #boss[data-pose=hit-barrage] .armR{animation:hBarR .8s}
+@keyframes hBar{0%{translate:10px 4px;rotate:4deg}6%{translate:-26px 8px;rotate:-6deg;scale:1.08}22%{translate:4px 0;rotate:2deg;scale:1}36%{translate:-26px 8px;rotate:6deg;scale:1.08}52%{translate:4px 0;rotate:-2deg;scale:1}66%{translate:-30px 10px;rotate:-7deg;scale:1.12}}
+@keyframes hBarL{0%{rotate:40deg}6%{rotate:-50deg;translate:-16px 4px}22%{rotate:30deg;translate:0 0}52%{rotate:30deg;translate:0 0}66%{rotate:-50deg;translate:-16px 4px}84%{rotate:0deg;translate:0 0}}
+@keyframes hBarR{0%,22%{rotate:-40deg;translate:0 0}36%{rotate:50deg;translate:16px 4px}52%{rotate:-30deg;translate:0 0}66%{rotate:50deg;translate:16px 4px}84%{rotate:0deg;translate:0 0}}
+#boss[data-pose=hit-double] svg{animation:hDbl 1.1s} #boss[data-pose=hit-double] .armL{animation:hDblL 1.1s} #boss[data-pose=hit-double] .armR{animation:hDblR 1.1s}
+@keyframes hDbl{0%{translate:20px 2px;rotate:9deg}8%{translate:-34px 12px;rotate:-10deg;scale:1.14 1.02}36%,52%{translate:22px 0;rotate:10deg;scale:1}60%{translate:-34px 12px;rotate:9deg;scale:1.14 1.02}}
+@keyframes hDblL{0%{rotate:60deg;translate:-12px -8px}8%{rotate:-50deg;translate:-16px 4px}36%,52%{rotate:-10deg;translate:0 0}60%{rotate:20deg}}
+@keyframes hDblR{0%{rotate:-30deg}8%{rotate:10deg}36%,52%{rotate:-60deg;translate:12px -8px}60%{rotate:50deg;translate:16px 4px}}
+
+#boss[data-pose=ult-up] svg{animation:uUp .9s forwards,uShake .09s linear .9s infinite alternate} #boss[data-pose=ult-up] .armL{animation:uUpL .9s forwards} #boss[data-pose=ult-up] .armR{animation:uUpR .9s forwards}
+@keyframes uUp{60%,100%{translate:0 -26px;scale:1.12 1.08}}
+@keyframes uShake{from{translate:-3px -26px;scale:1.12 1.08}to{translate:3px -24px;scale:1.13 1.07}}
+@keyframes uUpL{60%,100%{rotate:66deg;translate:-16px -14px}} @keyframes uUpR{60%,100%{rotate:-66deg;translate:16px -14px}}
+#boss[data-pose=ult-slam] svg{animation:uSlam .8s} #boss[data-pose=ult-slam] .armL{animation:uSlamL .8s} #boss[data-pose=ult-slam] .armR{animation:uSlamR .8s}
+@keyframes uSlamL{0%{rotate:66deg;translate:-16px -14px}12%{rotate:-45deg;translate:-12px 8px}40%{rotate:0deg;translate:0 0}} @keyframes uSlamR{0%{rotate:-66deg;translate:16px -14px}12%{rotate:45deg;translate:12px 8px}40%{rotate:0deg;translate:0 0}}
+@keyframes uSlam{0%{translate:0 -26px;scale:1.12 1.08}12%{translate:-40px 18px;rotate:-11deg;scale:1.32 .8}40%{translate:-8px 2px;rotate:-2deg;scale:1.04 .98}}
+#boss[data-pose=ult-reel] svg{animation:uReel .85s} #boss[data-pose=ult-reel] .armL{animation:uReelL .85s} #boss[data-pose=ult-reel] .armR{animation:uReelR .85s}
+@keyframes uReel{0%{translate:0 -26px;scale:1.12 1.08}14%{translate:40px -14px;rotate:16deg;scale:.9 1.04}40%{translate:10px 0;rotate:-4deg;scale:1.02 .98}}
+@keyframes uReelL{0%{rotate:66deg;translate:-16px -14px}14%{rotate:70deg;translate:-16px -18px}40%{rotate:30deg;translate:0 0}} @keyframes uReelR{0%{rotate:-66deg;translate:16px -14px}14%{rotate:-10deg;translate:0 0}40%{rotate:-50deg;translate:8px -4px}}
+#boss[data-pose=ev-call] svg{animation:eCall .7s} #boss[data-pose=ev-call] .armR{animation:eCallR .7s} #boss[data-pose=ev-call] .armL{animation:eCallL .7s}
+@keyframes eCall{25%,60%{translate:8px -10px;rotate:5deg;scale:1.04}}
+@keyframes eCallR{20%{rotate:-64deg;translate:12px -8px}40%{rotate:-35deg;translate:12px -8px}60%{rotate:-64deg;translate:12px -8px}} @keyframes eCallL{25%,60%{rotate:-20deg}}
+@media (prefers-reduced-motion: reduce){#boss svg,#boss .arm{animation:none!important}}
+#warn{position:absolute;left:calc(50% + min(150px,26vw));top:18%;display:flex;align-items:baseline;gap:6px;padding:2px 16px 6px;background:#fff;border:3.2px solid var(--ink);border-radius:16px;box-shadow:5px 6px 0 var(--acc);font:700 34px/1 Mitr,sans-serif;color:var(--acc);transform:scale(0);transform-origin:0 100%;z-index:3}
+#warn b{font-size:64px;color:var(--ink)}
+#alert{position:absolute;left:0;right:0;top:0;z-index:8;display:flex;justify-content:center;padding:9px 10px;border:3.2px solid var(--ink);border-radius:14px;background:repeating-linear-gradient(-45deg,var(--acc) 0 16px,var(--ink) 16px 32px)}
+#alert{flex-direction:column;align-items:center;gap:7px}
+#alert[hidden]{display:none}
+.timing{position:relative;width:min(340px,86%);height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+#tZone,#tPerf{position:absolute;top:0;bottom:0;right:0}
+#tZone{background:var(--soft)} #tPerf{background:var(--acc)}
+#tMark{position:absolute;top:0;bottom:0;left:0;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+#alert b{padding:3px 16px 5px;background:#fff;border:3px solid var(--ink);border-radius:10px;font:700 clamp(17px,2.2vw,24px)/1.25 Mitr,sans-serif;color:var(--acc);text-align:center}
+#alert.blink b{background:var(--acc);color:#fff}
+#alert.safe{background:repeating-linear-gradient(-45deg,var(--soft) 0 16px,var(--ink) 16px 32px)}
+#alert.safe b{background:#fff;color:var(--ink)}
+#player.targeted{outline:3.2px dashed var(--acc);outline-offset:8px;border-radius:14px}
+#player.targeted::before{content:"เป้าโจมตี!";justify-self:start;padding:1px 12px 3px;border-radius:999px;background:var(--acc);color:#fff;font:700 15px Mitr,sans-serif}
+#player.ouch{animation:ouch .36s steps(8)}
+@keyframes ouch{0%,100%{translate:0}20%{translate:-9px 2px}40%{translate:8px -2px}60%{translate:-6px 1px}80%{translate:4px 0}}
+#player.cheer{animation:cheer .6s var(--spring)}
+@keyframes cheer{30%{translate:0 -14px;rotate:-2deg}60%{translate:0 0;rotate:1deg}}
+#chips{position:absolute;left:0;bottom:4px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+#chips span{padding:2px 12px 4px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;font:700 14px Mitr,sans-serif;animation:pop .35s var(--spring) both}
+#chips span.hot{background:var(--acc);color:#fff}
+#combo{position:absolute;right:2%;top:4%;text-align:right;font:700 48px/1 Mitr,sans-serif;color:var(--ink);text-shadow:3px 3px 0 var(--soft);transform-origin:100% 50%;z-index:2}
+#combo small{display:block;font-size:16px;color:var(--acc);text-shadow:none}
+#banner{position:absolute;left:50%;top:42%;translate:-50% -50%;padding:8px 26px 12px;background:var(--ink);color:#fff;border-radius:18px;box-shadow:6px 7px 0 var(--acc);text-align:center;font:700 clamp(26px,4vw,44px)/1.15 Mitr,sans-serif;white-space:nowrap;transform:scale(0);pointer-events:none;z-index:5}
+#banner small{display:block;font-size:.5em;color:var(--soft)}
+#banner.win{background:var(--acc);box-shadow:7px 8px 0 var(--ink);font-size:clamp(44px,6vw,80px);rotate:-5deg;border:4px solid var(--ink)}
+#banner.win small{color:#fff}
+#banner.ult{background:#fff;color:var(--acc);border:4px solid var(--ink);box-shadow:7px 8px 0 var(--ink);rotate:4deg}
+#banner.ult small{color:var(--ink)}
+#stage.qte-on::before{content:"";position:absolute;inset:0;background:rgba(29,26,74,.12);border-radius:16px;z-index:1}
+#qte{position:absolute;left:50%;bottom:5%;translate:-50% 0;z-index:6;display:grid;justify-items:center;gap:10px;width:min(460px,94%);padding:14px 20px 14px;background:var(--ink);color:#fff;border:3.2px solid var(--ink);border-radius:20px;box-shadow:7px 8px 0 var(--acc);animation:pop .35s var(--spring) both}
+#qte[hidden]{display:none}
+#qteName{font:700 20px/1.2 Mitr,sans-serif;color:var(--acc);text-align:center}
+#qteKeys{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#qteKeys kbd{font-size:28px;min-width:52px;padding:3px 10px 6px;cursor:pointer;box-shadow:0 4px 0 var(--soft)}
+#qteKeys kbd.now{transform:translateY(-6px) scale(1.12);box-shadow:0 6px 0 var(--acc)}
+#qteKeys kbd.ok{background:var(--acc);border-color:#fff;color:#fff;transform:scale(.88);box-shadow:none}
+#qteKeys kbd.bad{animation:no .25s steps(5)}
+#qteKeys kbd.mash{font-size:24px;min-width:190px}
+#qteKeys kbd.hit{transform:scale(.9)}
+#qteBar{width:100%;height:16px;border-color:#fff;box-shadow:none}
+#qteBar i{background:var(--acc);transition:none}
+#qteHint{font:500 14px Mitr,sans-serif;color:var(--soft);text-align:center}
+#player.cool sakuga-toggle{opacity:.45}
+#shieldState{font:500 14px Mitr,sans-serif;color:var(--dim);min-width:7.5em}
+#player.cool #shieldState{color:var(--acc)}
+.num{position:absolute;left:0;top:0;pointer-events:none;font:700 34px/1 Mitr,sans-serif;color:var(--ink);text-shadow:3px 3px 0 var(--soft);white-space:nowrap;will-change:transform;z-index:9}
+.num.crit{color:var(--acc);font-size:48px;text-shadow:3px 3px 0 var(--ink)}
+.num.note{font-size:24px;color:var(--dim);text-shadow:none}
+.num.heal{font-size:24px;color:var(--pri);text-shadow:2px 2px 0 var(--ink)}
+#startWrap{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:rgba(255,255,255,.6);z-index:4;text-align:center}
+#startWrap[hidden]{display:none}
+#startWrap p{margin:0;font:500 16px Mitr,sans-serif;color:var(--ink)}

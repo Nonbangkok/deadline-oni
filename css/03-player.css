@@ -1,0 +1,22 @@
+/* player */
+#player{display:grid;gap:8px;align-content:center}
+#player h2,#logWrap h2{margin:0;font-size:18px}
+.php{display:flex;justify-content:space-between;font:500 15px Mitr,sans-serif}
+.bar{position:relative;height:22px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 4px 0 var(--soft)}
+.shield{display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px Mitr,sans-serif;margin-top:14px}
+.shield sakuga-toggle{margin:0}
+#intent2{display:none;margin:0;font:500 14px/1.3 Mitr,sans-serif}
+#intent2.hot{color:var(--acc)}
+@media(max-width:759px){
+  #player{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;padding:8px 14px;background:#fff;border:3.2px solid var(--ink);border-radius:18px;box-shadow:5px 6px 0 var(--soft);grid-template-columns:minmax(0,1fr) auto}
+  #player h2{display:none}
+  .shield{margin:0;grid-row:1/4;grid-column:2}
+  .shield .lbl{display:none}
+  #intent2{display:block}
+  #game{padding-bottom:130px}
+  #player.targeted{border-color:var(--acc);outline:0}
+  #player.targeted::before{display:none}
+  .top{grid-template-columns:minmax(0,1fr) auto}
+  .top .hp{grid-column:1/-1}
+  #warn{left:auto;right:0;top:22%}
+}

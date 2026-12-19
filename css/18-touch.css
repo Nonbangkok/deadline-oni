@@ -1,0 +1,26 @@
+/* ---- touch pad ---- */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:2147483002;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad[hidden]{display:none}
+#pad b{pointer-events:auto;display:grid;place-items:center;border:3px solid var(--ink);border-radius:16px;background:rgba(255,255,255,.88);box-shadow:3px 4px 0 var(--soft);font:700 18px Mitr,sans-serif;color:var(--ink);touch-action:none}
+#pad b.on{background:var(--acc);color:#fff;translate:2px 2px;box-shadow:1px 2px 0 var(--soft)}
+#pad .dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}
+#pad .dpad b[data-c=KeyW]{grid-column:2;grid-row:1} #pad .dpad b[data-c=KeyA]{grid-column:1;grid-row:2} #pad .dpad b[data-c=KeyS]{grid-column:2;grid-row:2} #pad .dpad b[data-c=KeyD]{grid-column:3;grid-row:2}
+#pad .pacts{display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:6px;max-width:min(calc(100vw - 196px),460px)}
+@media(max-width:520px){#pad .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,50px);gap:5px}#pad .pacts b{min-width:50px;height:50px}#pad .pacts b.big{min-width:62px;height:58px}}
+#pad .pacts b{min-width:58px;height:54px;padding:0 6px;line-height:1}
+#pad .pacts b i{font-style:normal;font-size:15px}
+#pad .pacts b small{font:500 11px Mitr,sans-serif}
+#pad .pacts b.big{min-width:76px;height:64px;background:#fff7d6}
+body.touch{padding-bottom:150px}
+@media(max-width:759px){
+  body.touch .keys>span{display:none}
+  body.touch #player{bottom:124px;grid-template-columns:78px minmax(0,1fr) auto;padding:6px 10px;gap:2px 10px}
+  body.touch #hero{width:78px;height:78px;margin:0;grid-row:1/5;grid-column:1}
+  body.touch #player>:not(#hero):not(.shield):not(#party){grid-column:2}
+  body.touch #player .shield{grid-column:3;grid-row:1/5}
+  body.touch #player .hwho{flex-direction:row;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+  body.touch #player .hwho b{font-size:15px;white-space:nowrap} body.touch #player .hwho small{white-space:nowrap}
+  body.touch #party{display:none}
+  body.touch #game{padding-bottom:300px}
+}

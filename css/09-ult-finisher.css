@@ -1,0 +1,34 @@
+/* 11. ult finisher cutscene */
+#fin{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
+#fin[hidden]{display:none}
+body.cut canvas.sakuga-fx{visibility:hidden}
+#fin.play{animation:finOut 2.5s both}
+@keyframes finOut{0%,92%{opacity:1}100%{opacity:0}}
+.fin-bg,.fin-bg2{position:absolute;inset:-60%;animation:finSpin 4s linear infinite}
+.fin-bg{background:repeating-conic-gradient(from 0deg,var(--acc) 0 3deg,#fff 3deg 10deg)}
+.fin-bg2{background:repeating-conic-gradient(from 0deg,var(--ink) 0 4deg,#3b3670 4deg 9deg);opacity:0}
+#fin.play .fin-bg2{animation:finSpin 4s linear infinite reverse,finBg2 2.5s both}
+@keyframes finSpin{to{rotate:360deg}}
+@keyframes finBg2{0%,44%{opacity:0}46%,100%{opacity:1}}
+.fin-bar{position:absolute;left:0;right:0;height:12vh;background:var(--ink);z-index:3}
+.fin-bar.t{top:0;transform-origin:top} .fin-bar.b{bottom:0;transform-origin:bottom}
+#fin.play .fin-bar{animation:finBar .3s ease-out both} @keyframes finBar{from{scale:1 0}}
+.fin-hero{position:absolute;left:6vw;bottom:10vh;width:min(58vh,44vw);aspect-ratio:160/170;z-index:1}
+#fin.play .fin-hero{animation:finHero 2.5s both}
+@keyframes finHero{0%{translate:-90vw 0;skew:-12deg}12%{translate:0 0;skew:0deg}40%{translate:3vw 0;scale:1.06}46%,100%{translate:-100vw 0}}
+.fin-cap{position:absolute;right:5vw;top:20vh;z-index:2;text-align:right;color:#fff;rotate:-6deg;font:700 clamp(40px,7.6vw,108px)/1 Mitr,sans-serif;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink)}
+.fin-cap small{display:block;font-size:.38em;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:0 14px 4px;justify-self:end;width:max-content;margin-left:auto;margin-bottom:8px}
+#fin.play .fin-cap{animation:finCap 2.5s both}
+@keyframes finCap{0%,5%{opacity:0;scale:2.4}13%{opacity:1;scale:1}40%{opacity:1;scale:1.04}45%,100%{opacity:0;scale:1.04}}
+.fin-boss{position:absolute;left:50%;top:52%;width:min(60vh,50vw);aspect-ratio:240/280;translate:-50% -50%;z-index:1;opacity:0}
+.fin-boss .bossart{width:100%;height:100%}
+#fin.play .fin-boss{animation:finBoss 2.5s both}
+@keyframes finBoss{0%,44%{opacity:0;scale:.6;translate:-50% -50%}50%{opacity:1;scale:1.18;translate:-50% -50%}55%{scale:1;translate:-46% -50%;rotate:4deg}60%{translate:-54% -50%;rotate:-4deg}65%{translate:-50% -50%;rotate:0deg}92%{opacity:1;scale:1;translate:-50% -50%}100%{opacity:0;scale:.9;translate:-50% -50%}}
+.fin-ko{position:absolute;left:50%;top:60%;z-index:2;translate:-50% -50%;rotate:-10deg;font:700 clamp(90px,15vw,220px)/1 Mitr,sans-serif;color:var(--acc);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:10px 10px 0 var(--ink);opacity:0;white-space:nowrap}
+#fin.play .fin-ko{animation:finKo 2.5s both}
+@keyframes finKo{0%,57%{opacity:0;scale:3}63%{opacity:1;scale:1}92%{opacity:1;scale:1.03}100%{opacity:0}}
+.fin-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:4}
+#fin.play .fin-flash{animation:finFlash 2.5s both}
+@keyframes finFlash{0%,41%{opacity:0}45%{opacity:1}53%,100%{opacity:0}}
+.fin-skip{position:absolute;right:18px;bottom:calc(12vh + 10px);z-index:5;color:#fff;font:500 14px Mitr,sans-serif}
+.fin-skip kbd{box-shadow:none}

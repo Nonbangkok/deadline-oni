@@ -1,0 +1,28 @@
+/* 10. boss second form: flame aura, cracks, a broken horn, a throbbing vein and steam */
+.rage,.rage-horn{display:none}
+.bossart.p2 .rage,.bossart.p2 .rage-horn{display:inline}
+.bossart.p2 .hornL{display:none}
+.bossart.p2{--bsh:#ff9ac8}
+.bossart.p3{--bsh:#ff6f8f}
+.bossart.p2 .pu{filter:drop-shadow(0 0 3px #ff2a6d)}
+.rage-aura{transform-box:view-box;transform-origin:120px 128px;animation:flick .16s steps(2) infinite alternate}
+.rage-aura polygon:first-child{fill:var(--acc);opacity:.3;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.rage-aura polygon:last-child{fill:#fff;opacity:.55}
+.bossart.p3 .rage-aura{scale:1.12}
+.bossart.p3 .rage-aura polygon:first-child{fill:var(--ink);opacity:.4}
+@keyframes flick{to{scale:1.04 1.08}}
+.bossart.p3 .rage-aura{animation-name:flick3} @keyframes flick3{from{scale:1.12}to{scale:1.16 1.2}}
+.vein{transform-box:fill-box;transform-origin:center;animation:vein .5s ease-in-out infinite alternate}
+@keyframes vein{to{scale:1.25}}
+.steam path{fill:#fff;stroke:var(--bs);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:steam 1.1s ease-out infinite}
+.steam path:last-child{animation-delay:.55s}
+@keyframes steam{from{translate:0 6px;opacity:.9;scale:.6}to{translate:0 -28px;opacity:0;scale:1.3}}
+#boss.p2 svg{scale:1.05}
+#boss[data-pose=wind-rush] svg{animation-name:wBar} #boss[data-pose=wind-rush] .armL{animation:wiggleL .12s ease-in-out infinite alternate} #boss[data-pose=wind-rush] .armR{animation:wiggleR .12s ease-in-out infinite alternate .06s}
+#boss[data-pose=hit-rush] svg{animation:hBar .62s} #boss[data-pose=hit-rush] .armL{animation:hBarL .62s} #boss[data-pose=hit-rush] .armR{animation:hBarR .62s}
+#boss[data-pose=wind-nova] svg{animation-name:wNova} #boss[data-pose=wind-nova] .armL{animation-name:wNovaL} #boss[data-pose=wind-nova] .armR{animation-name:wNovaR}
+@keyframes wNova{40%,100%{translate:0 -26px;scale:1.12 1.08}} @keyframes wNovaL{40%,100%{rotate:66deg;translate:-16px -14px}} @keyframes wNovaR{40%,100%{rotate:-66deg;translate:16px -14px}}
+#boss[data-pose=hit-nova] svg{animation:uSlam .8s} #boss[data-pose=hit-nova] .armL{animation:uSlamL .8s} #boss[data-pose=hit-nova] .armR{animation:uSlamR .8s}
+#boss[data-pose=morph] svg{animation:bMorph .9s} #boss[data-pose=morph] .armL{animation:bMorphL .9s} #boss[data-pose=morph] .armR{animation:bMorphR .9s}
+@keyframes bMorph{12%{scale:.86 1.14}28%{scale:1.24 .84}42%{scale:.96 1.06;rotate:-5deg}56%{rotate:5deg}70%{rotate:-2deg;scale:1.08}}
+@keyframes bMorphL{28%,60%{rotate:62deg;translate:-12px -8px}} @keyframes bMorphR{28%,60%{rotate:-62deg;translate:12px -8px}}

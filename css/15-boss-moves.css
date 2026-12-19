@@ -1,0 +1,34 @@
+/* ---- the new boss moves ---- */
+#boss[data-pose=wind-rain] svg{animation-name:wNova} #boss[data-pose=wind-rain] .armL{animation:wiggleL .2s ease-in-out infinite alternate} #boss[data-pose=wind-rain] .armR{animation:wiggleR .2s ease-in-out infinite alternate .1s}
+#boss[data-pose=hit-rain] svg{animation:hRain .9s} #boss[data-pose=hit-rain] .armL{animation:hRainL .9s} #boss[data-pose=hit-rain] .armR{animation:hRainR .9s}
+@keyframes hRain{0%{translate:0 -26px;scale:1.12 1.08}10%,60%{translate:0 -36px;scale:1.18 1.1}100%{translate:0 0}}
+@keyframes hRainL{0%,60%{rotate:72deg;translate:-16px -16px}} @keyframes hRainR{0%,60%{rotate:-72deg;translate:16px -16px}}
+#boss[data-pose=wind-charge] svg{animation-name:wCharge} #boss[data-pose=wind-charge] .armL{animation-name:wChargeL} #boss[data-pose=wind-charge] .armR{animation-name:wChargeR}
+@keyframes wCharge{40%,100%{translate:0 -20px;scale:.8 .88;rotate:-3deg}}
+@keyframes wChargeL{40%,100%{rotate:-50deg;translate:-6px 6px}} @keyframes wChargeR{40%,100%{rotate:50deg;translate:6px 6px}}
+#boss[data-pose=hit-charge] svg{animation:hCharge .75s} #boss[data-pose=hit-charge] .armL{animation:hChargeL .75s} #boss[data-pose=hit-charge] .armR{animation:hChargeR .75s}
+@keyframes hCharge{0%{translate:0 -20px;scale:.8 .88}12%{translate:0 50px;scale:1.5 1.38}35%{translate:0 36px;scale:1.38 1.28}100%{translate:0 0;scale:1}}
+@keyframes hChargeL{12%,35%{rotate:-84deg;translate:-14px 10px}} @keyframes hChargeR{12%,35%{rotate:84deg;translate:14px 10px}}
+#boss[data-pose=wind-spin] svg{animation-name:wSpinB} #boss[data-pose=wind-spin] .armL{animation-name:wSpinL} #boss[data-pose=wind-spin] .armR{animation-name:wSpinR}
+@keyframes wSpinB{40%,100%{rotate:-14deg;translate:-10px 4px;scale:1.04 .96}}
+@keyframes wSpinL{40%,100%{rotate:-78deg;translate:-14px 0}} @keyframes wSpinR{40%,100%{rotate:78deg;translate:14px 0}}
+#boss[data-pose=hit-spin] svg{animation:bSpinHit .7s linear} #boss[data-pose=hit-spin] .armL{animation:wSpinL .7s reverse} #boss[data-pose=hit-spin] .armR{animation:wSpinR .7s reverse}
+@keyframes bSpinHit{0%{scale:1 1;rotate:-14deg}16%{scale:-1 1}33%{scale:1 1}50%{scale:-1 1}66%{scale:1 1}83%{scale:-1 1;rotate:0deg}100%{scale:1 1}}
+#boss[data-pose=wind-quake] svg{animation-name:wQuake} #boss[data-pose=wind-quake] .armL{animation-name:wUpL} #boss[data-pose=wind-quake] .armR{animation-name:wUpR}
+@keyframes wQuake{25%{translate:0 10px;scale:1.12 .84}60%,100%{translate:0 -84px;scale:.9 1.12}}
+#boss[data-pose=hit-quake] svg{animation:hQuake .85s} #boss[data-pose=hit-quake] .armL{animation:hStompL .85s} #boss[data-pose=hit-quake] .armR{animation:hStompR .85s}
+@keyframes hQuake{0%{translate:0 -84px;scale:.9 1.12}8%{translate:0 16px;scale:1.32 .7}22%{translate:0 -26px;scale:.95 1.05}38%{translate:0 14px;scale:1.26 .74}55%{translate:0 0;scale:1}}
+#boss[data-pose=wind-laser] svg{animation-name:wLaser} #boss[data-pose=wind-laser] .armL{animation-name:wBeamL} #boss[data-pose=wind-laser] .armR{animation-name:wBeamR}
+@keyframes wLaser{40%,100%{translate:0 12px;scale:1.06 .95}}
+#boss[data-pose=wind-laser]::after,#boss[data-pose=hit-laser]::after{content:'';position:absolute;left:50%;top:36%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(#fff 22%,#ff5fa8 48%,rgba(255,95,168,0) 70%)}
+#boss[data-pose=wind-laser]::after{animation:eyeCharge var(--wu,2s) forwards}
+#boss[data-pose=hit-laser]::after{animation:eyeFire .6s forwards}
+@keyframes eyeCharge{0%{scale:0;opacity:0}70%{scale:1.6;opacity:.9}100%{scale:2.4;opacity:1}}
+@keyframes eyeFire{0%{scale:2.6}20%{scale:1.8}40%{scale:2.6}60%{scale:1.8}100%{scale:0;opacity:0}}
+#boss[data-pose=hit-laser] svg{animation:hLaser .6s} #boss[data-pose=hit-laser] .armL{animation:wBeamL .6s reverse} #boss[data-pose=hit-laser] .armR{animation:wBeamR .6s reverse}
+@keyframes hLaser{0%,70%{translate:0 12px;scale:1.06 .95}10%,30%,50%{translate:-3px 12px}20%,40%,60%{translate:3px 12px}}
+#boss[data-pose=wind-bite] svg{animation-name:wBite} #boss[data-pose=wind-bite] .armL{animation-name:wUpL} #boss[data-pose=wind-bite] .armR{animation-name:wUpR}
+@keyframes wBite{40%,100%{scale:1.1 1.2;translate:0 -12px}}
+#boss[data-pose=hit-bite] svg{animation:hBite .6s} #boss[data-pose=hit-bite] .armL{animation:hStompL .6s} #boss[data-pose=hit-bite] .armR{animation:hStompR .6s}
+@keyframes hBite{0%{scale:1.1 1.2;translate:0 -12px}18%{scale:1.32 .78;translate:0 30px}45%{scale:1 1;translate:0 0}}

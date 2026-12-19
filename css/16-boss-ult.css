@@ -1,0 +1,41 @@
+/* ---- boss ultimate: cut-in, dark arena, energy orb ---- */
+#bcut{position:fixed;inset:0;z-index:2147482995;pointer-events:none;overflow:hidden}
+#bcut[hidden]{display:none}
+#bcut .bc-bg{position:absolute;inset:0;background:repeating-linear-gradient(-28deg,#1d1a4a 0 34px,#2c2766 34px 62px)}
+#bcut[data-who=hero] .bc-bg{background:repeating-linear-gradient(28deg,#ff5fa8 0 34px,#ff7fbb 34px 62px)}
+#bcut .bc-lines{position:absolute;inset:-20% -50%;background:repeating-linear-gradient(90deg,transparent 0 70px,rgba(255,255,255,.22) 70px 74px,transparent 74px 130px,rgba(255,95,168,.35) 130px 133px)}
+#bcut .bc-art{position:absolute;top:50%;height:min(118vh,1100px);aspect-ratio:240/280;filter:drop-shadow(0 0 22px #ff5fa8) drop-shadow(10px 10px 0 #000)}
+#bcut[data-who=boss] .bc-art{right:2%}
+#bcut[data-who=hero] .bc-art{left:4%;height:min(90vh,800px);aspect-ratio:160/170;filter:drop-shadow(0 0 20px #fff) drop-shadow(-10px 10px 0 #1d1a4a)}
+#bcut .bc-art>*{width:100%;height:100%}
+#bcut .bc-txt{position:absolute;top:50%;display:grid;gap:4px;max-width:58vw}
+#bcut[data-who=boss] .bc-txt{left:5%}
+#bcut[data-who=hero] .bc-txt{right:5%;text-align:right;justify-items:end}
+#bcut small{font:700 clamp(22px,2.6vw,34px)/1 Mitr,sans-serif;color:#ffd84d;-webkit-text-stroke:1.5px #1d1a4a;text-shadow:3px 3px 0 #1d1a4a}
+#bcut b{font:700 clamp(46px,7.4vw,108px)/1.05 Mitr,sans-serif;color:#fff;-webkit-text-stroke:3px #1d1a4a;text-shadow:6px 6px 0 #ff5fa8,11px 11px 0 #1d1a4a}
+#bcut[data-who=hero] b{text-shadow:6px 6px 0 #8f8df7,11px 11px 0 #1d1a4a}
+#bcut .bc-flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bcut.play .bc-bg{animation:bcBand var(--bd,1.5s) cubic-bezier(.2,.8,.3,1) forwards}
+#bcut.play .bc-lines{animation:bcLines .25s linear infinite,bcFade var(--bd,1.5s) forwards}
+#bcut.play .bc-art{animation:bcBoss var(--bd,1.5s) cubic-bezier(.2,.8,.3,1) forwards}
+#bcut.play .bc-txt{animation:bcTxt var(--bd,1.5s) cubic-bezier(.2,.8,.3,1) forwards}
+#bcut.play .bc-flash{animation:bcFlash var(--bd,1.5s) forwards}
+#bcut[data-who=hero]{--bd:.95s}
+#bcut[data-who=hero].play .bc-art{animation-name:bcHero}
+#bcut[data-who=hero].play .bc-txt{animation-name:bcTxtR}
+@keyframes bcBand{0%{clip-path:polygon(0 50%,100% 46%,100% 46%,0 50%)}12%,84%{clip-path:polygon(0 20%,100% 6%,100% 80%,0 94%)}100%{clip-path:polygon(0 50%,100% 44%,100% 44%,0 50%)}}
+@keyframes bcLines{to{translate:-130px 0}}
+@keyframes bcFade{0%,84%{opacity:1}100%{opacity:0}}
+@keyframes bcBoss{0%{translate:70vw -50%;scale:1.5}14%{translate:0 -50%;scale:1}84%{translate:-3vw -50%;scale:1.06;opacity:1}100%{translate:-70vw -50%;scale:1.1;opacity:0}}
+@keyframes bcHero{0%{translate:-70vw -50%;scale:1.4}18%{translate:0 -50%;scale:1}80%{translate:3vw -50%;scale:1.05;opacity:1}100%{translate:70vw -50%;opacity:0}}
+@keyframes bcTxt{0%{translate:-90vw -50%;skew:-24deg 0deg}18%{translate:0 -50%;skew:-8deg 0deg}84%{translate:2vw -50%;skew:-8deg 0deg;opacity:1}100%{translate:90vw -50%;opacity:0}}
+@keyframes bcTxtR{0%{translate:90vw -50%;skew:24deg 0deg}20%{translate:0 -50%;skew:8deg 0deg}80%{translate:-2vw -50%;skew:8deg 0deg;opacity:1}100%{translate:-90vw -50%;opacity:0}}
+@keyframes bcFlash{0%{opacity:.9}8%{opacity:0}86%{opacity:0}92%{opacity:.7}100%{opacity:0}}
+#vign.ult{opacity:1;animation:none;background:radial-gradient(ellipse at 50% 40%,rgba(29,26,74,.08) 25%,rgba(29,26,74,.62) 75%,rgba(120,10,60,.75));z-index:2147482990}
+.uorb{position:fixed;z-index:2147483001;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;scale:var(--s);transition:scale .12s linear;
+  background:radial-gradient(circle at 38% 34%,#fff 0 14%,#ffb3d9 26%,#ff5fa8 46%,#8f2b9f 68%,#1d1a4a 72%);border:4px solid #1d1a4a;
+  box-shadow:0 0 30px 10px rgba(255,95,168,.75),0 0 80px 30px rgba(143,141,247,.5);animation:orbPulse .18s ease-in-out infinite alternate}
+.uorb::before{content:'';position:absolute;inset:-26px;border-radius:50%;border:4px dashed #ff5fa8;animation:hSpin 1.2s linear infinite}
+.uorb.push{animation:orbPush .16s ease-out}
+@keyframes orbPulse{to{filter:brightness(1.25);box-shadow:0 0 44px 16px rgba(255,95,168,.9),0 0 110px 40px rgba(143,141,247,.55)}}
+@keyframes orbPush{0%{translate:0 -16px;filter:brightness(2)}100%{translate:0 0}}

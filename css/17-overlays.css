@@ -1,0 +1,36 @@
+/* ---- overlays: settings, perks, result card ---- */
+.ovl{position:fixed;inset:0;z-index:2147483003;display:grid;place-items:center;padding:16px;background:rgba(29,26,74,.55);backdrop-filter:blur(3px)}
+.ovl[hidden]{display:none}
+.ovbox{display:grid;gap:12px;justify-items:center;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:9px 10px 0 var(--acc);animation:pop .35s var(--spring) both}
+.ovbox.wide{width:min(960px,100%)}
+.ovbox h2{font:700 28px Mitr,sans-serif;margin:0}
+.ovhint,.ovsub{font:500 14px Mitr,sans-serif;color:var(--dim);margin:0;text-align:center}
+.setrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:14px;border:3px solid transparent}
+.setrow.on{border-color:var(--ink);background:#fff7d6}
+.setrow .nm{font:700 16px Mitr,sans-serif}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:2px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;font:500 14px Mitr,sans-serif;color:var(--ink);cursor:pointer}
+.seg button.sel{background:var(--acc);color:#fff;box-shadow:2px 3px 0 var(--ink)}
+#perkCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+@media(max-width:640px){#perkCards{grid-template-columns:1fr}}
+.perkcard{position:relative;display:grid;justify-items:center;gap:6px;padding:18px 14px 16px;border:4px solid var(--ink);border-radius:20px;background:linear-gradient(170deg,#fff 55%,color-mix(in srgb,var(--pc) 35%,#fff));
+  box-shadow:6px 7px 0 var(--ink);cursor:pointer;font:inherit;color:var(--ink);animation:perkIn .5s var(--spring) both;animation-delay:calc(var(--i) * 90ms);transition:transform .2s var(--spring)}
+.perkcard:hover,.perkcard:focus-visible{transform:translateY(-6px) rotate(-1deg)}
+.perkcard kbd{position:absolute;left:10px;top:10px}
+.perkcard .pi{width:86px;height:86px;animation:perkBob 1.6s ease-in-out infinite alternate}
+.perkcard .pi svg{width:100%;height:100%}
+.perkcard b{font:700 20px Mitr,sans-serif}
+.perkcard small{font:500 14px/1.35 Mitr,sans-serif;color:var(--dim);text-align:center}
+.perkcard.picked{animation:perkPick .5s var(--spring) forwards;z-index:2}
+#perkCards:has(.picked) .perkcard:not(.picked){opacity:.3;scale:.94;transition:opacity .3s,scale .3s}
+@keyframes perkIn{from{opacity:0;translate:0 40px;rotate:6deg}}
+@keyframes perkBob{to{translate:0 -6px}}
+@keyframes perkPick{40%{scale:1.12}100%{scale:1.06;box-shadow:0 0 0 6px var(--pc),8px 10px 0 var(--ink)}}
+.perkrow{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:3px;max-width:200px}
+.pchip{width:22px;height:22px;display:block}
+.pchip svg{width:100%;height:100%;display:block}
+#cardImg{width:100%;height:auto;border-radius:12px;border:3px solid var(--ink)}
+.cardbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cardbtns .go{background:var(--acc);color:#fff}
+body.noshake #game.quake{animation:none}
+body.noflash #vfx:not(.hurt){display:none}

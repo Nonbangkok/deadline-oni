@@ -1,0 +1,84 @@
+/* ---- move variants: data-v picks the pose ---- */
+.heroart .hlegF{transform-box:view-box;transform-origin:90px 121px}
+.heroart .hsw2,.heroart .hsw3,.heroart .hsw4{stroke-width:7}
+.heroart:is([data-act=slash],[data-act=counter]) :is(.hsw2,.hsw3,.hsw4){animation:none}
+/* punch & overdrive chain: jab, cross, hook, uppercut, kick, spinning backfist */
+.heroart:is([data-act=punch],[data-act=dial])[data-v="2"] .harmF{animation:hCross .26s cubic-bezier(.2,.8,.3,1)}
+.heroart:is([data-act=punch],[data-act=dial])[data-v="2"] .hbody{animation:hCrossB .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes hCross{0%{rotate:-60deg;translate:-8px 0}30%,58%{rotate:-90deg;translate:26px -4px}100%{rotate:-20deg}}
+@keyframes hCrossB{30%,58%{rotate:11deg;translate:14px 0;scale:1.05 .97}}
+.heroart:is([data-act=punch],[data-act=dial])[data-v="3"] .harmF{animation:hHook .26s cubic-bezier(.2,.8,.3,1)}
+.heroart:is([data-act=punch],[data-act=dial])[data-v="3"] .hbody{animation:hTwist .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes hHook{0%{rotate:-165deg;translate:-8px -8px}35%,58%{rotate:-70deg;translate:18px 2px}100%{rotate:-20deg}}
+@keyframes hTwist{0%{rotate:-7deg;translate:-4px 0}35%,58%{rotate:10deg;translate:9px 0}}
+.heroart:is([data-act=punch],[data-act=dial])[data-v="4"] .harmF{animation:hUpper .3s cubic-bezier(.2,.8,.3,1)}
+.heroart:is([data-act=punch],[data-act=dial])[data-v="4"] .hbody{animation:hUpB .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes hUpper{0%{rotate:-12deg;translate:-2px 8px}35%,62%{rotate:-160deg;translate:12px -14px}100%{rotate:-20deg}}
+@keyframes hUpB{0%{translate:0 6px;scale:1.06 .92}35%,62%{translate:6px -16px;rotate:-5deg;scale:.96 1.06}}
+.heroart[data-act=punch][data-v="5"] .hlegF{animation:hKick .3s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=punch][data-v="5"] .hbody{animation:hKickB .3s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=punch][data-v="5"] .harmF{animation:hGuardUp .3s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=punch][data-v="5"] .harmB{animation:hKickArm .3s}
+.heroart[data-act=punch][data-v="5"] .pr-glove{display:inline}
+@keyframes hKick{30%,64%{rotate:-92deg;translate:4px -4px}}
+@keyframes hKickB{30%,64%{rotate:-12deg;translate:-6px -6px}}
+@keyframes hGuardUp{30%,64%{rotate:-145deg;translate:-2px -4px}}
+@keyframes hKickArm{30%,64%{rotate:65deg}}
+.heroart[data-act=punch][data-v="6"] .hbody{animation:hSpinB .3s cubic-bezier(.3,.7,.3,1)}
+.heroart[data-act=punch][data-v="6"] .harmF{animation:hBackfist .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes hSpinB{0%{scale:1 1}22%{scale:-.15 1;translate:-4px 0}40%,70%{scale:1.04 .98;translate:12px 0;rotate:8deg}}
+@keyframes hBackfist{0%,22%{rotate:-20deg}40%,70%{rotate:-100deg;translate:24px -6px}100%{rotate:-20deg}}
+/* sword: overhead, rising, side sweep, thrust, spin */
+.heroart[data-act=slash][data-v="2"] .harmF{animation:hRiseCut .4s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="2"] .hbody{animation:hRiseB .4s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="2"] .hswoosh:not(.hsw2,.hsw3,.hsw4){animation:hSwooshR .4s ease-out}
+@keyframes hRiseCut{0%{rotate:-12deg;translate:0 8px}30%,60%{rotate:-178deg;translate:8px -8px}100%{rotate:-30deg}}
+@keyframes hRiseB{0%{translate:0 4px;scale:1.04 .95}30%,60%{translate:6px -12px;rotate:-6deg}}
+@keyframes hSwooshR{0%{opacity:1;stroke-dasharray:100 100;stroke-dashoffset:100}30%{opacity:1;stroke-dashoffset:200}100%{opacity:0;stroke-dasharray:100 100;stroke-dashoffset:200}}
+.heroart[data-act=slash]:is([data-v="3"],[data-v="4"],[data-v="5"]) .hswoosh:not(.hsw2,.hsw3,.hsw4){animation:none}
+.heroart[data-act=slash][data-v="3"] .harmF{animation:hSide .4s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="3"] .hbody{animation:hTwist .4s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="3"] .hsw2{animation:hSwoosh .4s ease-out}
+@keyframes hSide{0%{rotate:-140deg;translate:-14px -2px}32%,60%{rotate:-58deg;translate:20px 4px}100%{rotate:-20deg}}
+.heroart[data-act=slash][data-v="4"] .harmF{animation:hThrust .36s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="4"] .hbody{animation:hLunge .36s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="4"] .hsw3{animation:hSwoosh .36s ease-out}
+@keyframes hThrust{0%{rotate:-90deg;translate:-16px 0}25%,60%{rotate:-92deg;translate:36px -2px}100%{rotate:-20deg}}
+@keyframes hLunge{25%,60%{translate:18px 2px;rotate:10deg;scale:1.07 .95}}
+.heroart[data-act=slash][data-v="5"] .harmF{animation:hSpinCut .44s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=slash][data-v="5"] .hbody{animation:hSpinS .44s cubic-bezier(.3,.7,.3,1)}
+.heroart[data-act=slash][data-v="5"] .hsw4{animation:hSwoosh .44s ease-out}
+@keyframes hSpinCut{0%{rotate:-60deg}25%{rotate:-120deg}50%,75%{rotate:-82deg;translate:22px -2px}100%{rotate:-20deg}}
+@keyframes hSpinS{0%{scale:1 1;translate:0 -4px}25%{scale:-.2 1.02;translate:0 -12px}50%,75%{scale:1.05 .97;translate:14px 0;rotate:9deg}}
+/* gun: aim high, aim low */
+.heroart[data-act=gun][data-v="2"] .harmF{rotate:-104deg}
+.heroart[data-act=gun][data-v="2"] .hbody{translate:-2px -3px;rotate:-3deg}
+.heroart[data-act=gun][data-v="3"] .harmF{rotate:-72deg}
+.heroart[data-act=gun][data-v="3"] .hbody{translate:4px 4px;rotate:5deg;scale:1.03 .96}
+/* bow: kneeling shot, jumping shot */
+.heroart[data-act=bow][data-v="2"] .hbody{translate:0 10px;scale:1.05 .9}
+.heroart[data-act=bow][data-v="3"] .hbody{animation:hJumpShot .52s cubic-bezier(.3,.7,.4,1)}
+@keyframes hJumpShot{30%,70%{translate:0 -18px;rotate:-4deg}}
+/* bomb: underhand lob, spin throw */
+.heroart[data-act=bomb][data-v="2"] .harmF{animation:hLob .52s cubic-bezier(.2,.8,.3,1)}
+@keyframes hLob{0%{rotate:34deg;translate:-4px 4px}45%{rotate:-130deg;translate:6px -6px}100%{rotate:-20deg}}
+.heroart[data-act=bomb][data-v="2"] .hbody{animation:hUpB .52s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=bomb][data-v="3"] .hbody{animation:hSpinS .52s cubic-bezier(.3,.7,.3,1)}
+/* spell: both hands up, a forward push */
+.heroart[data-act=magic][data-v="2"] .harmF{animation:hCast2 .62s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=magic][data-v="2"] .harmB{animation:hCast2B .62s cubic-bezier(.2,.8,.3,1)}
+@keyframes hCast2{25%,72%{rotate:-166deg;translate:2px -6px}}
+@keyframes hCast2B{25%,72%{rotate:166deg;translate:-2px -6px}}
+.heroart[data-act=magic][data-v="3"] .harmF{animation:hPush .62s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=magic][data-v="3"] .hbody{animation:hLunge .62s cubic-bezier(.2,.8,.3,1)}
+@keyframes hPush{0%{rotate:-60deg;translate:-10px 0}25%,72%{rotate:-90deg;translate:22px -4px}100%{rotate:-20deg}}
+/* ice wand: overhead slam, twirl */
+.heroart[data-act=freeze][data-v="2"] .harmF{animation:hSlam .66s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=freeze][data-v="2"] .hbody{animation:hUpB .66s cubic-bezier(.2,.8,.3,1)}
+@keyframes hSlam{0%{rotate:-178deg;translate:0 -8px}40%,72%{rotate:-66deg;translate:12px 4px}100%{rotate:-20deg}}
+.heroart[data-act=freeze][data-v="3"] .harmF{animation:hTwirl .66s cubic-bezier(.3,.7,.3,1)}
+.heroart[data-act=freeze][data-v="3"] .hbody{animation:hSpinS .66s cubic-bezier(.3,.7,.3,1)}
+@keyframes hTwirl{0%{rotate:-20deg}55%{rotate:-400deg;translate:6px -6px}100%{rotate:-380deg}}
+/* cards: a two-hand fan */
+.heroart[data-act=combo][data-v="2"] .harmB{animation:hCast2B .52s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=combo][data-v="2"] .hbody{animation:hTwist .52s cubic-bezier(.2,.8,.3,1)}

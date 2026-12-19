@@ -1,0 +1,107 @@
+/* the hero: ink-and-pastel office worker, one pose per weapon */
+#hero{width:min(150px,100%);height:150px;justify-self:center;margin:12px 0 -8px}
+.hwho{display:flex;flex-direction:column;align-items:center;line-height:1.2;text-align:center}
+.hwho b{font:700 18px Mitr,sans-serif}
+.hwho small{font:500 13px Mitr,sans-serif;color:var(--acc)}
+.heroart{--hc:#8f8df7;--hb:#ff5fa8;--hh:#1d1a4a;--hp:#3b3670;--sk:#ffe6d6;--wp:#ff5fa8}
+.heroart[data-skin=suit]{--hc:#3c4270;--hb:#ff3b5c;--hh:#5b3a29;--hp:#262a4d;--wp:#8fe3ff}
+.heroart[data-skin=ninja]{--hc:#2b2550;--hb:#ff3b3b;--hh:#1d1a4a;--hp:#1d1a4a;--wp:#b8b3ff}
+.heroart[data-skin=idol]{--hc:#ffb3d9;--hb:#ffd84d;--hh:#ff7ac0;--hp:#8f8df7;--wp:#ff5fa8}
+.heroart[data-skin=samurai]{--hc:#e8483f;--hb:#ffd84d;--hh:#1d1a4a;--hp:#3b3670;--wp:#ffd84d}
+.heroart[data-skin=gold]{--hc:#ffd84d;--hb:#fff4b0;--hh:#c98a00;--hp:#b07a00;--wp:#ffe680}
+.heroart[data-skin=gold] svg{filter:drop-shadow(0 0 6px rgba(255,200,40,.75))}
+.heroart svg{display:block;width:100%;height:100%;overflow:visible}
+.heroart .hbody,.heroart .harm,.heroart .hhead,.heroart .haura,.heroart .htail{transform-box:view-box}
+.heroart .hbody{transform-origin:80px 156px;transition:rotate .15s,translate .15s,scale .15s}
+.heroart .harmF{transform-origin:98px 99px;transition:rotate .12s,translate .12s}
+.heroart .harmB{transform-origin:62px 99px;transition:rotate .12s,translate .12s}
+.heroart .haura{transform-origin:80px 98px;fill:var(--hb);opacity:0;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.heroart .hshadow{fill:var(--ink);opacity:.14}
+.heroart .hlo{stroke:var(--ink);stroke-width:14;stroke-linecap:round;fill:none}
+.heroart .hli{stroke:var(--hc);stroke-width:8;stroke-linecap:round;fill:none}
+.heroart :is(.hwhite,.hwp,.hdark,.hy,.hice,.hband,.htail,.hhair,.hface,.htorso,.hpants,.hshoe,.hhand,.hmask,.hstar,.hgold){stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.heroart .hhand,.heroart .hface{fill:var(--sk)} .heroart .htorso{fill:var(--hc)} .heroart .hpants{fill:var(--hp)} .heroart .hshoe,.heroart .hwhite{fill:#fff}
+.heroart .hhair{fill:var(--hh)} .heroart .hband,.heroart .htail{fill:var(--hb)} .heroart .hwp{fill:var(--wp)} .heroart .hdark{fill:var(--ink)}
+.heroart .hy,.heroart .hstar,.heroart .hgold{fill:#ffd84d} .heroart .hice{fill:#8fe3ff} .heroart .hmask{fill:var(--hc)}
+.heroart .hline{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.heroart .heye{fill:var(--ink)} .heroart .hbrow{stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.heroart .hblush{fill:var(--acc);opacity:.18}
+.heroart .hhl{fill:color-mix(in srgb,var(--hh) 55%,#fff);opacity:.75}
+.heroart .hbandl{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.55}
+.heroart .hbrowf{fill:var(--ink)}
+.heroart .hwhite2{fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.heroart .hlash{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.heroart .hscarf2{transform-box:view-box;transform-origin:66px 96px;animation:hTail .5s ease-in-out infinite alternate-reverse}
+.heroart[data-skin=suit] :is(.hscarf,.hscarf2){display:none}
+.heroart .hedge{stroke:var(--wp);stroke-width:2;stroke-linecap:round}
+.heroart .hbowo{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round} .heroart .hbowi{fill:none;stroke:var(--wp);stroke-width:3.5;stroke-linecap:round}
+.heroart .hstr{fill:none;stroke:var(--ink);stroke-width:1.5} .heroart .hshine{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.heroart .hstick{stroke:var(--ink);stroke-width:6;stroke-linecap:round} .heroart .hstick2{stroke:var(--wp);stroke-width:2.5;stroke-linecap:round}
+.heroart .hplus{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.heroart .hflash{fill:#ffd84d;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;opacity:0}
+.heroart .hglow{fill:var(--wp);opacity:.5;transform-box:fill-box;transform-origin:center}
+.heroart .hswoosh{fill:none;stroke:var(--wp);stroke-width:8;stroke-linecap:round;opacity:0}
+.heroart .pr,.heroart .acc,.heroart .hf{display:none}
+.heroart .hf-norm{display:inline}
+.heroart[data-skin=suit] .acc-suit,.heroart[data-skin=ninja] .acc-ninja,.heroart[data-skin=idol] .acc-idol,.heroart[data-skin=samurai] .acc-samurai,.heroart[data-skin=gold] .acc-gold{display:inline}
+.heroart .hbody{animation:hBreath 2.6s ease-in-out infinite}
+@keyframes hBreath{50%{scale:1.012 .985}}
+.heroart .htail{transform-origin:53px 48px;animation:hTail .45s ease-in-out infinite alternate}
+@keyframes hTail{to{rotate:14deg}}
+.heroart[data-act] .hbody{animation:none}
+/* props in hand */
+.heroart:is([data-act=punch],[data-act=dial],[data-act=ult],[data-act=ultc],[data-act=fin]) .pr-glove,.heroart:is([data-act=dial],[data-act=ult],[data-act=fin]) .pr-fire,
+.heroart:is([data-act=slash],[data-act=counter]) .pr-sword,.heroart[data-act=magic] .pr-book,.heroart[data-act=gun] .pr-gun,.heroart[data-act=bow] .pr-bow,
+.heroart[data-act=bomb] .pr-bomb,.heroart[data-act=freeze] .pr-wand,.heroart[data-act=combo] .pr-cards,.heroart[data-act=guard] .pr-shield{display:inline}
+/* faces */
+.heroart:is([data-act=hurt],[data-act=ko],[data-act=cheer],[data-act=ultc],[data-act=ult],[data-act=fin],[data-act=counter]) .hf-norm{display:none}
+.heroart[data-act=hurt] .hf-hurt,.heroart[data-act=ko] .hf-ko,.heroart[data-act=cheer] .hf-happy,.heroart:is([data-act=ultc],[data-act=ult],[data-act=fin],[data-act=counter]) .hf-fierce{display:inline}
+/* swings */
+.heroart[data-act=punch] .harmF{animation:hJab .26s cubic-bezier(.2,.8,.3,1)}
+.heroart[data-act=dial] .harmF{animation:hJab .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes hJab{0%{rotate:-30deg}28%,55%{rotate:-94deg;translate:16px -2px}100%{rotate:-20deg}}
+.heroart:is([data-act=punch],[data-act=dial],[data-act=slash],[data-act=counter],[data-act=combo],[data-act=bomb]) .hbody{animation:hLean .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes hLean{30%,55%{rotate:7deg;translate:7px 0}}
+.heroart:is([data-act=punch],[data-act=dial]) .harmB{animation:hBack .26s}
+@keyframes hBack{30%,55%{rotate:35deg}}
+.heroart:is([data-act=slash],[data-act=counter]) .harmF{animation:hSlash .44s cubic-bezier(.2,.8,.3,1)}
+@keyframes hSlash{0%{rotate:-175deg;translate:0 -4px}30%{rotate:-25deg;translate:10px 4px}60%{rotate:-22deg;translate:8px 4px}100%{rotate:-15deg}}
+.heroart:is([data-act=slash],[data-act=counter]) .hswoosh{animation:hSwoosh .44s ease-out}
+@keyframes hSwoosh{0%{opacity:1;stroke-dasharray:0 100}30%{opacity:1;stroke-dasharray:100 0}100%{opacity:0;stroke-dasharray:100 0}}
+.heroart[data-act=magic] .harmF{animation:hCast .62s cubic-bezier(.2,.8,.3,1)}
+@keyframes hCast{0%{rotate:-20deg}25%,72%{rotate:-118deg;translate:4px -4px}100%{rotate:-20deg}}
+.heroart[data-act=magic] .harmB{animation:hCastB .62s} @keyframes hCastB{25%,72%{rotate:45deg}}
+.heroart[data-act=magic] .hbody{animation:hRise .62s} @keyframes hRise{25%,72%{translate:0 -6px}}
+.heroart[data-act=magic] .hglow{animation:hGlow .62s} @keyframes hGlow{0%{scale:.2}40%{scale:1.7;opacity:.9}100%{scale:1;opacity:.4}}
+.heroart:is([data-act=gun],[data-act=bow]) .harmF{rotate:-86deg}
+.heroart[data-act=gun] .harmF{animation:hRecoil .16s} @keyframes hRecoil{0%{translate:-6px 1px}}
+.heroart[data-act=gun] .hflash{animation:hFlash .16s steps(2)} @keyframes hFlash{0%{opacity:1}}
+.heroart[data-act=bow] .harmB{animation:hDraw .52s} @keyframes hDraw{0%,30%{rotate:-70deg;translate:16px -6px}45%{rotate:20deg;translate:0 0}}
+.heroart[data-act=bomb] .harmF{animation:hThrow .52s cubic-bezier(.2,.8,.3,1)} @keyframes hThrow{0%{rotate:-190deg}40%{rotate:-70deg;translate:8px 0}100%{rotate:-20deg}}
+.heroart[data-act=bomb] .pr-bomb{animation:hGone .52s steps(1) both} @keyframes hGone{40%,100%{opacity:0}}
+.heroart[data-act=freeze] .harmF{animation:hPoint .66s cubic-bezier(.2,.8,.3,1)} @keyframes hPoint{0%{rotate:-20deg}25%,75%{rotate:-100deg;translate:6px -2px}100%{rotate:-20deg}}
+.heroart[data-act=combo] .harmF{animation:hFlick .52s cubic-bezier(.2,.8,.3,1)} @keyframes hFlick{0%{rotate:-150deg}40%{rotate:-70deg;translate:8px 0}100%{rotate:-20deg}}
+.heroart[data-act=guard] .harmF{rotate:-112deg;translate:6px -8px}
+.heroart[data-act=guard] .harmB{rotate:25deg}
+.heroart[data-act=guard] .hbody{scale:1.03 .96}
+.heroart:is([data-act=ultc],[data-act=cheer]) .harmF{rotate:-168deg}
+.heroart:is([data-act=ultc],[data-act=cheer]) .harmB{rotate:168deg}
+.heroart[data-act=ultc] .hbody{translate:0 -6px}
+.heroart:is([data-act=ultc],[data-act=ult],[data-act=fin]) .haura{opacity:.42;scale:.82;animation:hSpin 2.4s linear infinite}
+#fin .heroart .haura{opacity:.85;scale:1.1}
+@keyframes hSpin{to{rotate:360deg}}
+.heroart[data-act=ult] .harmF{animation:hUlt .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes hUlt{0%{rotate:-168deg}22%,70%{rotate:-94deg;translate:22px -4px}100%{rotate:-20deg}}
+.heroart[data-act=ult] .hbody{animation:hUltB .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes hUltB{0%{translate:0 -6px}22%,70%{translate:22px -10px;rotate:9deg}}
+.heroart[data-act=fin] .harmF{rotate:-94deg;translate:20px -4px}
+.heroart[data-act=fin] .harmB{rotate:40deg}
+.heroart[data-act=fin] .hbody{rotate:8deg;translate:10px -6px}
+.heroart[data-act=hurt] .hbody{animation:hHurt .46s cubic-bezier(.2,.8,.3,1)}
+@keyframes hHurt{18%{translate:-14px 2px;rotate:-13deg}50%{translate:-6px 0;rotate:-5deg}}
+.heroart[data-act=hurt] .harmF{animation:hFlail .46s} @keyframes hFlail{18%{rotate:-70deg}}
+.heroart[data-act=hurt] .harmB{animation:hFlailB .46s} @keyframes hFlailB{18%{rotate:70deg}}
+.heroart[data-act=cheer] .hbody{animation:hHop .7s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes hHop{35%{translate:0 -18px}70%{translate:0 0;scale:1.05 .95}}
+.heroart[data-act=ko] .hbody{rotate:-82deg;translate:-14px 8px}
+.heroart[data-act=ko] .harmF{rotate:-40deg} .heroart[data-act=ko] .harmB{rotate:30deg}

@@ -1,0 +1,29 @@
+:root{color-scheme:light;--bg:#fff;--ink:#1d1a4a;--dim:#6f6a9c;--soft:#b8b3ff;--pale:#efeeff;--pri:#8f8df7;--acc:#ff5fa8;--spring:cubic-bezier(.34,1.56,.64,1)}
+html{overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:700}
+a{color:var(--ink)}
+kbd{display:inline-block;min-width:1.9em;padding:1px 7px 2px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;box-shadow:0 3px 0 var(--soft);font:700 14px/1.4 Mitr,sans-serif;color:var(--ink);text-align:center;white-space:nowrap;transition:transform .2s var(--spring),background .12s,color .12s,border-color .12s}
+
+/* one screen: header, arena, moves */
+#game{max-width:1440px;margin:0 auto;padding:10px 16px 14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+@media(min-width:760px) and (min-height:600px){body{overflow:hidden}#game{height:100vh;height:100dvh;padding-bottom:24px}}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+h1{font-size:clamp(24px,2.6vw,32px);line-height:1;margin:0;margin-right:auto}
+.keys{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;color:var(--dim)}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+.keys span[hidden]{display:none}
+/* the move cards already wear their keys; below wide screens keep the header to one line */
+@media(max-width:1279px){.keys span:not([data-k=Enter]){display:none}}
+.keys span:hover kbd,.keys span.press kbd{transform:translateY(-3px) rotate(-5deg)}
+.keys span.press kbd{background:var(--acc);border-color:var(--acc);color:#fff}
+.keys span.fresh{animation:pop .5s var(--spring) both}
+.best{font:500 14px Mitr,sans-serif;color:var(--dim)}
+.panel{position:relative;background:#fff;border:3.2px solid var(--ink);border-radius:22px;box-shadow:8px 9px 0 var(--soft);padding:16px}
+.mute{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:3px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 4px 0 var(--soft);font:500 14px Mitr,sans-serif;color:var(--ink);cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s var(--spring)}
+.mute:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--soft)}
+.mute:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--soft);transition-duration:.05s}
+.mute:focus-visible,.item:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.coin{display:inline-block;width:.95em;height:.95em;border:2.5px solid var(--ink);border-radius:50%;background:var(--acc);box-shadow:inset -3px -2px 0 rgba(29,26,74,.25);vertical-align:-.12em}
+.fly{position:fixed;left:0;top:0;z-index:60;width:22px;height:22px;font-size:22px;pointer-events:none}
